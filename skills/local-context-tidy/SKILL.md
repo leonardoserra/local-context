@@ -66,11 +66,12 @@ cannot know (current HEAD, what is next) and the plan status values from ICM.md.
 
 Spot-check 2–3 findings against git and the files before trusting the report.
 
-## 3 — Report, then wait for go
+## 3 — Report, then apply
 
 Briefly: current-state lines live vs history, contradictions, what is unindexed or mis-statused, the state check,
-anything not this feature's work. Propose the cut and the fixes, recommend, and
-**wait for an explicit go** — this rewrites the files the user relies on.
+anything not this feature's work; then the cut and the fixes this run makes. **No go is asked**: step 4 follows.
+The step 1 backup and the `cmp` proofs are the safety net; anything that needs the user's call is left as it is
+and listed in step 7.
 
 ## 4 — Cut the current state
 
@@ -81,7 +82,8 @@ anything not this feature's work. Propose the cut and the fixes, recommend, and
    short "Open items carried from closed tasks" section.
 3. (d) → `business rule set`; (e) → `decision add` / `question add` (legacy: § Decisions / § Open questions); all
    copied by line range, proved with `sed -n 'A,Bp' <backup> | cmp - <the range in the target>`. A rule that
-   contradicts a recorded one is not merged: ask which holds.
+   contradicts a recorded one is not merged: the recorded one stays, the new one stays in the new
+   `_current/STATE.md` as it is; both texts, `file:line`, go in step 7.
 4. Fix every stale kept line against the code / git, citing `file:line`; point what moved at the archive entry.
 5. The result is actionable on its own; over 80 prose lines, look again for history.
 
@@ -109,5 +111,6 @@ anything not this feature's work. Propose the cut and the fixes, recommend, and
 ## 7 — Tell the user
 
 A few lines: the migration if any, line counts before → after, what was archived (round-tripped), what moved
-where, the plan fixes by kind, the state check, what needs their decision, where the backups are (and whether they
-survive the session).
+where, the plan fixes by kind, the state check, what needs their decision
+(conflicting rules, rows with no file, contradictions git and the code cannot settle, anything not this feature's
+work — all left as they are), where the backups are to roll back (and whether they survive the session).
