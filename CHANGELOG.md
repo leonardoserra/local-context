@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented in this file.
 
-## 4.2.1 - 2026-12-16
+## 4.2.0 - 2026-12-16
 
 - Changed
   - `local-context-tidy` now applies the tidy right after the analysis: it reports what it found and what it will cut
@@ -15,6 +15,9 @@ All notable changes to this project are documented in this file.
     stays in `_business/`, the new one stays in `_current/STATE.md`, and both are listed in the report.
   - The step-0 folder question (no argument given) and the flat-to-ICM migration question are unchanged: they come
     before the analysis.
+- Developer
+  - `CLAUDE.md` has a new rule: every change under `skills/` or `.claude-plugin/` also updates `README.md` so it
+    describes the plugin as it is after the change (skill table, examples, layout listing), in the same commit or push.
 
 ## 4.1.1 - 2026-11-20
 
