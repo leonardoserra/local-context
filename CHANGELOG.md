@@ -2,6 +2,20 @@
 
 All notable changes to this project are documented in this file.
 
+## 4.2.1 - 2026-12-16
+
+- Changed
+  - `local-context-tidy` now applies the tidy right after the analysis: it reports what it found and what it will cut
+    and fix, then does it. Before, it stopped after the report and waited for an explicit go. The backup taken at
+    the start and the `cmp` proofs stay; the final report says where the backups are, to roll back.
+  - Anything that needs your call is no longer asked mid-run: it is left as it is and listed under "what needs their
+    decision" in the final report (conflicting business rules, plan rows with no file, contradictions git and the code
+    cannot settle, work that is not this feature's).
+  - A business rule that contradicts a recorded one no longer stops the run with "which holds?": the recorded rule
+    stays in `_business/`, the new one stays in `_current/STATE.md`, and both are listed in the report.
+  - The step-0 folder question (no argument given) and the flat-to-ICM migration question are unchanged: they come
+    before the analysis.
+
 ## 4.1.1 - 2026-11-20
 
 - Changed
